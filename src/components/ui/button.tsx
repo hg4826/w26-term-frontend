@@ -1,3 +1,5 @@
+// shadcn/ui(new-york v4) 구조를 참고해 직접 작성한 UI 컴포넌트: 버튼 (variant: default/destructive/outline/secondary/ghost/link, size 옵션)
+// (작업 환경에서 shadcn CLI 레지스트리 접속이 차단되어 CLI 대신 수동 작성)
 import * as React from 'react'
 import { Slot } from 'radix-ui'
 import { cva, type VariantProps } from 'class-variance-authority'

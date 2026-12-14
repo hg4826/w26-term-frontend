@@ -11,6 +11,10 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAuthStore } from '@/store/useAuthStore'
 
+/**
+ * 로그인 화면 (UC-3)
+ * - POST /api/v1/auth/login → 토큰 2개를 Zustand 에 저장 → 원래 가려던 화면으로 이동
+ */
 export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -20,6 +24,7 @@ export default function LoginPage() {
   const location = useLocation()
   const from = (location.state as { from?: string } | null)?.from ?? '/'
 
+  // TanStack Query useMutation 으로 로그인 요청 상태(isPending)를 관리
   const login = useMutation({
     mutationFn: authApi.login,
     onSuccess: (data) => {
@@ -30,6 +35,7 @@ export default function LoginPage() {
     onError: (e) => setError(getErrorMessage(e, '로그인에 실패했습니다.')),
   })
 
+  // 빈 값 검사 후 로그인 요청
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
     setError(null)

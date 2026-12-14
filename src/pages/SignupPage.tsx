@@ -10,6 +10,10 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
+/**
+ * 회원가입 화면 (UC-3)
+ * - 이메일 형식, 비밀번호 6자 이상, 비밀번호 확인 일치 검사 후 POST /api/v1/auth/signup
+ */
 export default function SignupPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

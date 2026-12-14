@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useFilterStore } from '@/store/useFilterStore'
 
+// 로그인 후 공통 레이아웃: 상단 헤더(로고, 이메일, 로그아웃) + 본문(Outlet)
 export function Layout() {
   const email = useAuthStore((s) => s.email)
   const clearAuth = useAuthStore((s) => s.clearAuth)
@@ -14,6 +15,7 @@ export function Layout() {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
 
+  // 로그아웃: 서버 세션 종료 시도 → 실패해도 클라이언트 상태/캐시는 모두 초기화
   const handleLogout = async () => {
     try {
       await authApi.logout()

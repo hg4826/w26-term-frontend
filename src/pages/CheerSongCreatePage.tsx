@@ -6,6 +6,10 @@ import { CheerSongForm } from '@/components/CheerSongForm'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useCreateCheerSong } from '@/hooks/useCheerSongs'
 
+/**
+ * 응원가 등록 화면 (UC-4)
+ * - 공용 폼(CheerSongForm) 제출 → POST /api/v1/cheer-songs → 성공 토스트 후 목록으로 이동
+ */
 export default function CheerSongCreatePage() {
   const navigate = useNavigate()
   const create = useCreateCheerSong()

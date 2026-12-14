@@ -9,6 +9,12 @@ import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { PLAYER_POSITIONS, type CreateCheerSongRequest, type PlayerPosition } from '@/types/api'
 
+/**
+ * 응원가 등록/수정 공용 폼
+ * - initial 값이 있으면 수정 모드로 사용
+ * - 제출 전 프론트 검증 → 백엔드 DTO 검증과 같은 규칙(등번호 0~999, 선호도 1~5, URL 형식)
+ * - 이미지 URL 을 입력하면 왼쪽에 바로 미리보기
+ */
 interface CheerSongFormProps {
   initial?: Partial<CreateCheerSongRequest>
   submitLabel: string
@@ -29,6 +35,7 @@ export function CheerSongForm({ initial, submitLabel, pending, onSubmit, onCance
   const [imageUrl, setImageUrl] = useState(initial?.imageUrl ?? '')
   const [errors, setErrors] = useState<Errors>({})
 
+  // 필드별 오류 메시지를 만들어 반환 (빈 객체면 통과)
   const validate = (): Errors => {
     const e: Errors = {}
     if (!playerName.trim()) e.playerName = '선수 이름은 필수입니다.'
@@ -43,6 +50,7 @@ export function CheerSongForm({ initial, submitLabel, pending, onSubmit, onCance
     return e
   }
 
+  // 검증 통과 시 공백을 제거한 값으로 상위 컴포넌트에 전달
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
     const e = validate()
@@ -127,6 +135,7 @@ export function CheerSongForm({ initial, submitLabel, pending, onSubmit, onCance
   )
 }
 
+// 라벨 + 입력 + 오류 메시지를 묶는 작은 레이아웃 컴포넌트
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-2">

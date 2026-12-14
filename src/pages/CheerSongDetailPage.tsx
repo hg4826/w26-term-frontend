@@ -24,6 +24,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useCheerSong, useDeleteCheerSong, useUpdateCheerSong } from '@/hooks/useCheerSongs'
 
+/**
+ * 응원가 상세 화면 (UC-2 취미 데이터 세부 내용, UC-5 수정·삭제)
+ * - GET /api/v1/cheer-songs/{id}
+ * - 유튜브 버튼: "팀명 선수명 응원가" 검색 결과를 새 탭으로 연다.
+ * - 수정 버튼: 같은 화면에서 폼으로 전환 → PUT
+ * - 삭제 버튼: 확인 다이얼로그 → DELETE → 목록으로 이동
+ */
 export default function CheerSongDetailPage() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
@@ -38,6 +45,7 @@ export default function CheerSongDetailPage() {
     </Link>
   )
 
+  // 로딩 중: 스켈레톤
   if (isPending) {
     return (
       <div className="grid gap-4">
@@ -54,6 +62,7 @@ export default function CheerSongDetailPage() {
     )
   }
 
+  // 오류: 404/400 이면 '찾을 수 없음', 그 외는 오류 메시지
   if (isError || !song) {
     const notFound = axios.isAxiosError(error) && (error.response?.status === 404 || error.response?.status === 400)
     return (
@@ -67,6 +76,7 @@ export default function CheerSongDetailPage() {
     )
   }
 
+  // 수정 모드: 기존 값으로 폼을 채워서 표시
   if (editing) {
     return (
       <div className="grid gap-4">
@@ -97,8 +107,10 @@ export default function CheerSongDetailPage() {
     )
   }
 
+  // 유튜브 검색 URL (한글은 encodeURIComponent 로 인코딩)
   const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.team} ${song.playerName} 응원가`)}`
 
+  // 삭제 확정 시 호출
   const handleDelete = () =>
     remove.mutate(song.id, {
       onSuccess: () => {

@@ -1,6 +1,7 @@
 import { axiosInstance } from './axiosInstance'
 import type { CheerSongResponse, CreateCheerSongRequest, UpdateCheerSongRequest } from '@/types/api'
 
+// 응원가 API 호출 함수 모음 (백엔드 CheerSongController 와 1:1 대응)
 const BASE = '/api/v1/cheer-songs'
 
 export const cheerSongApi = {

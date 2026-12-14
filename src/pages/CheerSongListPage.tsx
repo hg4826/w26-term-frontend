@@ -14,13 +14,21 @@ import { cn } from '@/lib/utils'
 import { useFilterStore, type PositionFilter } from '@/store/useFilterStore'
 import { PLAYER_POSITIONS, type CheerSongResponse } from '@/types/api'
 
+// 포지션 필터 버튼 목록
 const FILTERS: PositionFilter[] = ['전체', ...PLAYER_POSITIONS]
 
+/**
+ * 응원가 목록 화면 (UC-1 취미 데이터 리스트)
+ * - 선수 이름 검색(300ms 디바운스) → 검색 API
+ * - 포지션 필터는 받아온 목록을 클라이언트에서 거름
+ * - 로딩: 스켈레톤 카드, 오류: 다시 시도, 데이터 없음: 등록 유도
+ */
 export default function CheerSongListPage() {
   const { position, keyword, setPosition, setKeyword } = useFilterStore()
   const debouncedKeyword = useDebouncedValue(keyword, 300)
   const { data, isPending, isError, error, refetch } = useCheerSongList(debouncedKeyword)
 
+  // 포지션 필터 적용
   const songs = (data ?? []).filter((s) => position === '전체' || s.playerPosition === position)
 
   return (
@@ -105,10 +113,12 @@ export default function CheerSongListPage() {
   )
 }
 
+// 반응형 카드 그리드 (모바일 2열 → 태블릿 3열 → 데스크톱 4열)
 function Grid({ children }: { children: React.ReactNode }) {
   return <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{children}</div>
 }
 
+// 응원가 카드: 선수 이미지, 등번호, 이름, 포지션, 별점, 가사 2줄 미리보기
 function CheerSongCard({ song }: { song: CheerSongResponse }) {
   return (
     <Link to={`/cheer-songs/${song.id}`} className="group">

@@ -7,6 +7,7 @@ interface RatingStarsProps {
   size?: 'sm' | 'md'
 }
 
+// 선호도(1~5) 별점: onChange 가 있으면 클릭 가능한 입력, 없으면 표시 전용
 export function RatingStars({ value, onChange, size = 'sm' }: RatingStarsProps) {
   const iconSize = size === 'sm' ? 'size-4' : 'size-6'
   return (
